@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D Pixel Platformer - Style Switcher</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Pixel Platformer</h1>
+            <div class="game-info">
+                <div class="score-display">
+                    <span class="label">Score:</span>
+                    <span id="score">0</span>
+                </div>
+                <div class="style-display">
+                    <span class="label">Style:</span>
+                    <span id="current-style">Classic 8-bit</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <canvas id="gameCanvas" width="1600" height="600"></canvas>
+            
+            <div class="game-overlay" id="game-over" style="display: none;">
+                <div class="overlay-content">
+                    <h2>Game Over!</h2>
+                    <p>Final Score: <span id="final-score">0</span></p>
+                    <button class="btn btn--primary" onclick="restartGame()">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="game-controls">
+            <div class="controls-section">
+                <h3>Controls</h3>
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <kbd>←→</kbd> or <kbd>A D</kbd>
+                        <span>Move</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd>Space</kbd> or <kbd>W</kbd>
+                        <span>Jump</span>
+                    </div>
+                    <div class="control-item">
+                        <kbd>R</kbd>
+                        <span>Restart</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="style-selector">
+                <h3>Visual Styles</h3>
+                <div class="style-buttons">
+                    <button class="style-btn active" data-style="0" onclick="switchStyle(0)">
+                        <kbd>1</kbd>
+                        <span>Classic</span>
+                    </button>
+                    <button class="style-btn" data-style="1" onclick="switchStyle(1)">
+                        <kbd>2</kbd>
+                        <span>Neon</span>
+                    </button>
+                    <button class="style-btn" data-style="2" onclick="switchStyle(2)">
+                        <kbd>3</kbd>
+                        <span>Realistic</span>
+                    </button>
+                    <button class="style-btn" data-style="3" onclick="switchStyle(3)">
+                        <kbd>4</kbd>
+                        <span>Soft</span>
+                    </button>
+                    <button class="style-btn" data-style="4" onclick="switchStyle(4)">
+                        <kbd>5</kbd>
+                        <span>Film Noir</span>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
